@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>BeerFaa'id - Grow together</title>
+  <link rel="stylesheet" href="{% static 'website/main.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="BeerFaa'id home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27V14m0 5c-6 0-9-3-9-8 6 0 9 3 9 8Zm0-4c0-6 3-9 9-9 0 6-3 9-9 9Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 27h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span>BeerFaa'id<span class="brand-period">.</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="{% url 'home' %}">Home</a>
+      <a class="nav-link" href="{% url 'marketplace' %}">Marketplace</a>
+      <a class="nav-link" href="{% url 'farmers' %}">Farmers</a>
+      <a class="nav-link" href="{% url 'markets' %}">Market places</a>
+      <a class="nav-link" href="{% url 'community' %}">Community</a>
+    </nav>
+    <div class="header-actions"><a class="sign-in" href="{% url 'farmers' %}">Join as a farmer</a><a class="button button-dark header-cta" href="{% url 'marketplace' %}">Explore marketplace <span aria-hidden="true">→</span></a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A better way to grow</div>
+        <h1>Good things grow<br>when we <span>grow together.</span></h1>
+        <p class="hero-description">A home for the people who grow our food. Find fair markets, trusted support, and a community that is in your corner.</p>
+        <div class="hero-actions"><a class="button button-green" href="{% url 'marketplace' %}">Discover the marketplace <span aria-hidden="true">↗</span></a><a class="text-link" href="{% url 'community' %}">See how we support farmers <span aria-hidden="true">→</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack" aria-hidden="true"><span class="avatar avatar-one">A</span><span class="avatar avatar-two">M</span><span class="avatar avatar-three">S</span><span class="avatar avatar-four">+</span></div><p><strong>Made for farmers.</strong><br><span>Growing stronger, together.</span></p></div>
+      </div>
+      <div class="hero-visual"><div class="hero-image" role="img" aria-label="A farmer tending fresh crops"></div><div class="image-note"><span class="note-icon">✳</span><span><strong>Rooted in real farming</strong><small>Built around your needs</small></span></div><div class="harvest-card"><span class="harvest-icon">↗</span><span><small>Local harvests</small><strong>Find your next buyer</strong></span></div></div>
+      <div class="hero-curve" aria-hidden="true"></div>
+    </section>
+    <section class="trust-strip"><span>Grown with purpose</span><i></i><span>Rooted in community</span><i></i><span>Better, fairer trade</span><i></i><span>Here for every season</span></section>
+    <section class="home-links section-wrap">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Explore BeerFaa'id</div><h2>One community.<br><span>Every kind of opportunity.</span></h2></div></div>
+      <div class="location-grid">
+        <a class="location-card" href="{% url 'marketplace' %}"><span class="location-index">01</span><div><h3>Fresh marketplace</h3><p>Vegetables, fruits, grains and live prices</p></div><span>→</span></a>
+        <a class="location-card" href="{% url 'farmers' %}"><span class="location-index">02</span><div><h3>Farmer profiles</h3><p>Register a farm or find a trusted grower</p></div><span>→</span></a>
+        <a class="location-card" href="{% url 'markets' %}"><span class="location-index">03</span><div><h3>Markets and sale places</h3><p>Explore local halls, markets and opening times</p></div><span>→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="{% url 'home' %}">BeerFaa'id<span class="brand-period">.</span></a><p>Growing good things, together.</p><span class="footer-copyright">© 2025 BeerFaa'id</span></footer>
+  <script src="{% static 'website/script.js' %}"></script>
+</body>
+</html>

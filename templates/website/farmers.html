@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Farmers - BeerFaa'id</title><link rel="stylesheet" href="{% static 'website/main.css' %}"></head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">✳</span><span>BeerFaa'id<span class="brand-period">.</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav"><a class="nav-link" href="{% url 'home' %}">Home</a><a class="nav-link" href="{% url 'marketplace' %}">Marketplace</a><a class="nav-link active" href="{% url 'farmers' %}">Farmers</a><a class="nav-link" href="{% url 'markets' %}">Market places</a><a class="nav-link" href="{% url 'community' %}">Community</a></nav>
+    <div class="header-actions"><a class="button button-dark" href="{% url 'marketplace' %}">View produce</a></div>
+  </header>
+  <main>
+    <section class="page-banner section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> Farmer community</div><h1>Profiles built for<br><span>the people who grow.</span></h1><p>Register your farm, share what you grow and reach nearby buyers.</p></section>
+    <section class="profile-section section-wrap">
+      <form class="profile-form" id="farmer-form" method="post" action="{% url 'farmers' %}">
+        {% csrf_token %}
+        <h2>Create your farm profile</h2>
+        {% if farmer_form.non_field_errors %}<div class="form-errors">{{ farmer_form.non_field_errors }}</div>{% endif %}
+        <label for="{{ farmer_form.farm_name.id_for_label }}">Farm name {{ farmer_form.farm_name }}{{ farmer_form.farm_name.errors }}</label>
+        <label for="{{ farmer_form.phone.id_for_label }}">Phone number {{ farmer_form.phone }}{{ farmer_form.phone.errors }}</label>
+        <label for="{{ farmer_form.location.id_for_label }}">Farm location {{ farmer_form.location }}{{ farmer_form.location.errors }}</label>
+        <label for="{{ farmer_form.produce.id_for_label }}">Main produce {{ farmer_form.produce }}{{ farmer_form.produce.errors }}</label>
+        <button class="button button-green" type="submit">Create profile <span>↗</span></button>
+      </form>
+      <div class="farmer-list"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> Featured farms</div><h2>Meet local growers</h2></div></div>
+        {% for farmer in farmers %}
+          <article class="farmer-row"><span class="farmer-avatar">{{ farmer.farm_name|slice:":1"|upper }}</span><div><h3>{{ farmer.farm_name }}</h3><p>{{ farmer.produce }} · {{ farmer.location }}</p></div><a href="{% url 'marketplace' %}">View products →</a></article>
+        {% empty %}
+          <p>No farm profiles yet. Register yours to get started.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="{% url 'home' %}">BeerFaa'id<span class="brand-period">.</span></a><p>Growing good things, together.</p><span class="footer-copyright">© 2025 BeerFaa'id</span></footer>
+  <div class="basket-toast{% if messages %} visible{% endif %}" role="status" aria-live="polite">{% for message in messages %}{{ message }}{% endfor %}</div>
+  <script src="{% static 'website/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Places - BeerFaa'id</title>
+  <link rel="stylesheet" href="{% static 'website/main.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">✳</span><span>BeerFaa'id<span class="brand-period">.</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a class="nav-link" href="{% url 'home' %}">Home</a>
+      <a class="nav-link" href="{% url 'marketplace' %}">Marketplace</a>
+      <a class="nav-link" href="{% url 'farmers' %}">Farmers</a>
+      <a class="nav-link active" href="{% url 'markets' %}">Market places</a>
+      <a class="nav-link" href="{% url 'community' %}">Community</a>
+    </nav>
+    <div class="header-actions"><button class="button button-dark" type="button" data-open-buyer>Send buyer request</button></div>
+  </header>
+  <main>
+    <section class="page-banner section-wrap">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Sale places</div>
+      <h1>Local places.<br><span>Fresh possibilities.</span></h1>
+      <p>Find where to sell, buy and collect seasonal produce.</p>
+    </section>
+    <section class="locations-section section-wrap">
+      <div class="location-grid">
+        <article class="location-card"><span class="location-index">01</span><div><h3>Central Farmers Market</h3><p>Every Saturday · 7:00 AM–2:00 PM</p></div><a href="{% url 'marketplace' %}" aria-label="Browse Central Farmers Market">↗</a></article>
+        <article class="location-card"><span class="location-index">02</span><div><h3>Riverside Produce Hall</h3><p>Mon–Fri · 6:30 AM–5:00 PM</p></div><a href="{% url 'marketplace' %}" aria-label="Browse Riverside Produce Hall">↗</a></article>
+        <article class="location-card"><span class="location-index">03</span><div><h3>Harvest Community Yard</h3><p>Tue &amp; Thu · 8:00 AM–1:00 PM</p></div><a href="{% url 'marketplace' %}" aria-label="Browse Harvest Community Yard">↗</a></article>
+      </div>
+    </section>
+  </main>
+  <dialog class="form-modal" id="buyer-modal" data-has-errors="{% if buyer_form.errors %}true{% else %}false{% endif %}">
+    <form class="modal-panel" id="buyer-form" method="post" action="{% url 'markets' %}">
+      {% csrf_token %}
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Buyer request</div>
+      <h2>Request fresh produce</h2>
+      {% if buyer_form.non_field_errors %}<div class="form-errors">{{ buyer_form.non_field_errors }}</div>{% endif %}
+      <label for="{{ buyer_form.produce.id_for_label }}">Produce {{ buyer_form.produce }}{{ buyer_form.produce.errors }}</label>
+      <label for="{{ buyer_form.quantity.id_for_label }}">Quantity {{ buyer_form.quantity }}{{ buyer_form.quantity.errors }}</label>
+      <label for="{{ buyer_form.market.id_for_label }}">Preferred market {{ buyer_form.market }}{{ buyer_form.market.errors }}</label>
+      <button class="button button-green modal-submit" type="submit">Send request</button>
+    </form>
+  </dialog>
+  <footer class="site-footer"><a class="brand footer-brand" href="{% url 'home' %}">BeerFaa'id<span class="brand-period">.</span></a><p>Growing good things, together.</p><span class="footer-copyright">© 2025 BeerFaa'id</span></footer>
+  <div class="basket-toast{% if messages %} visible{% endif %}" role="status" aria-live="polite">{% for message in messages %}{{ message }}{% endfor %}</div>
+  <script src="{% static 'website/script.js' %}"></script>
+</body>
+</html>

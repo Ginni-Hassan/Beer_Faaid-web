@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Marketplace - BeerFaa'id</title><link rel="stylesheet" href="{% static 'website/main.css' %}"></head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">✳</span><span>BeerFaa'id<span class="brand-period">.</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="main-nav"><a class="nav-link" href="{% url 'home' %}">Home</a><a class="nav-link active" href="{% url 'marketplace' %}">Marketplace</a><a class="nav-link" href="{% url 'farmers' %}">Farmers</a><a class="nav-link" href="{% url 'markets' %}">Market places</a><a class="nav-link" href="{% url 'community' %}">Community</a></nav>
+    <div class="header-actions"><a class="sign-in" href="{% url 'farmers' %}">Join as a farmer</a><a class="button button-dark" href="{% url 'markets' %}">Find a market</a></div>
+  </header>
+  <main>
+    <section class="page-banner section-wrap"><div class="eyebrow"><span class="eyebrow-dot"></span> Live local marketplace</div><h1>Fresh from the farm.<br><span>Ready for your table.</span></h1><p>Compare prices, discover nearby produce and place an order.</p></section>
+    <section class="market-section section-wrap">
+      <form class="market-tools" method="get" action="{% url 'marketplace' %}">
+        <div class="category-list" role="group" aria-label="Filter products">
+          <button class="category-chip{% if active_category == 'all' %} selected{% endif %}" type="submit" name="category" value="all" data-category="all">All produce</button>
+          <button class="category-chip{% if active_category == 'vegetables' %} selected{% endif %}" type="submit" name="category" value="vegetables" data-category="vegetables">Vegetables</button>
+          <button class="category-chip{% if active_category == 'fruits' %} selected{% endif %}" type="submit" name="category" value="fruits" data-category="fruits">Fruits</button>
+          <button class="category-chip{% if active_category == 'grains' %} selected{% endif %}" type="submit" name="category" value="grains" data-category="grains">Grains</button>
+        </div>
+        <label class="search-box"><input id="product-search" name="q" type="search" value="{{ search_query }}" placeholder="Search fresh produce" aria-label="Search fresh produce"></label>
+      </form>
+      <div class="product-grid">
+        {% for product in products %}
+          <article class="product-card" data-category="{{ product.category }}" data-name="{{ product.name|lower }} {{ product.category }} {{ product.farm_name|lower }}">
+            <div class="product-image {{ product.image_class }}">
+              {% if product.badge %}<span class="product-badge{% if product.is_organic %} badge-cream{% endif %}">{{ product.badge }}</span>{% endif %}
+              <button class="save-button" type="button" aria-label="Save {{ product.name }}">♡</button>
+            </div>
+            <div class="product-info"><div class="product-title"><div><h3>{{ product.name }}</h3><span class="farm-name">{{ product.farm_name }} · {{ product.distance_km }} km away</span></div></div>
+              <div class="product-bottom"><span class="price">${{ product.price }} <small>/ {{ product.unit }}</small></span><button class="add-button" type="button" aria-label="Add {{ product.name }} to basket">+</button></div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      {% if products %}
+        <p class="empty-state" id="empty-state" hidden>No produce found.</p>
+      {% else %}
+        <p class="empty-state">No produce found.</p>
+      {% endif %}
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="{% url 'home' %}">BeerFaa'id<span class="brand-period">.</span></a><p>Growing good things, together.</p><span class="footer-copyright">© 2025 BeerFaa'id</span></footer>
+  <div class="basket-toast" role="status" aria-live="polite"></div>
+  <script src="{% static 'website/script.js' %}"></script>
+</body>
+</html>
